@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            max-width: calc(100% - 40px);
+            border-radius: 8px;
+        }
+
+        li {
+            margin: 10px;
+            padding: 8px;
+            background: #e0e0e0;
+        }
+
+        button {
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        #mensagem {
+            color: #333;
+        }
+    </style>
+
+    <!-- Biblioteca jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Minha Lista de Tarefas</h2>
+
+        <input
+            type="text"
+            id="tarefa"
+            placeholder="Digite uma tarefa"
+        >
+
+        <button id="adicionar">Adicionar</button>
+
+        <ul id="lista">
+            <li>
+                Estudar HTML
+                <button class="remover">Remover</button>
+            </li>
+
+            <li>
+                Estudar CSS
+                <button class="remover">Remover</button>
+            </li>
+
+            <li>
+                Estudar JavaScript
+                <button class="remover">Remover</button>
+            </li>
+        </ul>
+
+        <p id="mensagem"></p>
+    </div>
+
+    <script>
+        // Aguarda o carregamento do documento
+        $(document).ready(function() {
+
+            // Evento de clique no botão Adicionar
+            $("#adicionar").click(function() {
+
+                // Captura o texto digitado e remove espaços extras
+                let texto = $("#tarefa").val().trim();
+
+                // Verifica se o campo está vazio
+                if (texto === "") {
+
+                    // Exibe mensagem de erro
+                    $("#mensagem").text("Digite uma tarefa antes de adicionar!");
+
+                } else {
+
+                    // Adiciona uma nova tarefa com botão Remover
+                    $("#lista").append(
+                        "<li>" + $("<div>").text(texto).html() +
+                        ' <button class="remover">Remover</button></li>'
+                    );
+
+                    // Limpa o campo
+                    $("#tarefa").val("");
+
+                    // Exibe mensagem de sucesso
+                    $("#mensagem").text("Tarefa adicionada!");
+                }
+            });
+
+            // Evento para remover tarefas
+            // Utiliza on() para funcionar também com tarefas novas
+            $("#lista").on("click", ".remover", function() {
+
+                // Encontra a tarefa correspondente
+                let tarefa = $(this).parent();
+
+                // Faz a tarefa desaparecer gradualmente
+                tarefa.fadeOut(500, function() {
+
+                    // Remove a tarefa depois da animação
+                    tarefa.remove();
+
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
